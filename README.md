@@ -4,6 +4,10 @@ A Kotlin Android app for recording the default display as an H.264 MP4, with opt
 
 ## Build and install
 
+### Download the debug APK from GitHub
+
+Open the [Build Android APK workflow](https://github.com/Rumi314-mur/sc-open-sreenshort-/actions/workflows/build-android.yml) and select a successful run. Download `screen-recorder-debug.apk` under **Artifacts**. To build on demand, select **Run workflow**, choose a branch, and start the run. Changes to the Android build on `main` also trigger the workflow. The debug APK is for testing and is retained for 30 days, subject to repository policy.
+
 ### Windows PowerShell
 
 Install JDK 17 and the [Android SDK command-line tools](https://developer.android.com/studio#command-tools). Extract the command-line tools so that `sdkmanager.bat` is under `cmdline-tools/latest/bin` in your SDK folder. Set `JAVA_HOME` and `ANDROID_HOME` to the directories on your machine.
