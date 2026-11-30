@@ -4,16 +4,36 @@ A Kotlin Android app for recording the default display as an H.264 MP4, with opt
 
 ## Build and install
 
-1. Open this folder in Android Studio with support for Android Gradle Plugin 8.13. Set the Gradle JDK to JDK 17. Install **Android SDK Platform 36**, **Android SDK Build-Tools 35.0.0**, and **Android SDK Platform-Tools** in SDK Manager. Android Studio normally writes the SDK location to `local.properties`. Command-line builds can use `ANDROID_HOME` instead.
-2. Sync Gradle. The first sync downloads Gradle 8.13 and the project dependencies.
-3. Connect an Android device with USB debugging enabled and select **Run** in Android Studio. You can also build and install from PowerShell.
+### Windows PowerShell
+
+Install JDK 17 and the [Android SDK command-line tools](https://developer.android.com/studio#command-tools). Extract the command-line tools so that `sdkmanager.bat` is under `cmdline-tools/latest/bin` in your SDK folder. Set `JAVA_HOME` and `ANDROID_HOME` to the directories on your machine.
 
 ```powershell
-.\gradlew.bat :app:assembleDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+$env:JAVA_HOME = 'C:\path\to\jdk-17'
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:Path = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:Path"
+$sdkManager = Join-Path $env:ANDROID_HOME 'cmdline-tools\latest\bin\sdkmanager.bat'
+& $sdkManager "platforms;android-36" "build-tools;35.0.0" "platform-tools"
+```
+
+Review the SDK license prompt during installation. Open PowerShell in the project root and run the Gradle wrapper. The first build downloads Gradle 8.13 and the project dependencies.
+
+```powershell
+.\gradlew.bat :app:assembleDebug :app:lintDebug
 ```
 
 On macOS or Linux, use `sh ./gradlew :app:assembleDebug`. The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+Connect a device with USB debugging enabled, authorize the computer on the device, then install the APK.
+
+```powershell
+adb devices
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+### Android Studio
+
+Open this folder in an Android Studio version that supports Android Gradle Plugin 8.13. Select JDK 17 as the Gradle JDK, install the same SDK packages in SDK Manager, then sync the project and select **Run**.
 
 ## Record and manage videos
 
